@@ -4,8 +4,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { Alert } from "@/components/ui";
+import { ConfigGate } from "@/components/config-gate";
 
-export default function Login() {
+export default function LoginPage() {
+  return <ConfigGate><Login /></ConfigGate>;
+}
+
+function Login() {
   const r = useRouter();
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");

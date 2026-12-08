@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { Stat, Card, Spinner, Badge } from "@/components/ui";
 import { BarChart, LineChart } from "@/components/charts";
 import { num, t } from "@/lib/format";
+import { ConfigGate } from "@/components/config-gate";
 
 type Today = {
   visits_today: number; waiting_now: number; completed_today: number; new_patients_today: number;
@@ -15,7 +16,11 @@ type Dept = { department_name: string; kind: string; visits_today: number; waiti
 type Trend = { day: string; visits: number };
 type Month = { month: string; visits: number; patients: number };
 
-export default function PublicDashboard() {
+export default function PublicDashboardPage() {
+  return <ConfigGate><PublicDashboard /></ConfigGate>;
+}
+
+function PublicDashboard() {
   const [today, setToday] = useState<Today | null>(null);
   const [depts, setDepts] = useState<Dept[]>([]);
   const [trend, setTrend] = useState<Trend[]>([]);

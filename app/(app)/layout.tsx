@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { Spinner } from "@/components/ui";
 import { t } from "@/lib/format";
+import { ConfigGate } from "@/components/config-gate";
 
 type Profile = { id: string; full_name: string | null; role: string; doctor_id: string | null };
 
@@ -27,6 +28,10 @@ const NAV = [
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return <ConfigGate><Shell>{children}</Shell></ConfigGate>;
+}
+
+function Shell({ children }: { children: React.ReactNode }) {
   const r = useRouter();
   const path = usePathname();
   const [profile, setProfile] = useState<Profile | null>(null);
