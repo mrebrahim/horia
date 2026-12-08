@@ -30,7 +30,7 @@ export const L: Record<string, string> = {
   pharmacy: "صيدلية", emergency: "طوارئ", admin: "إداري", inpatient: "تنويم",
   consultation: "كشف", followup: "إعادة", procedure: "إجراء", operation: "عملية",
   nursing: "تمريض", other: "أخرى",
-  percent: "نسبة مئوية", fixed: "مبلغ ثابت", none: "بدون",
+  percent: "نسبة مئوية", fixed: "مبلغ ثابت", none: "بدون نسبة", inherit: "النسبة الافتراضية",
   visiting: "زائر", fulltime: "دوام كامل", partner: "شريك",
   nurse: "ممرض/ة", technician: "فني", receptionist: "استقبال", accountant: "حسابات",
   worker: "عامل", security: "أمن", pharmacist: "صيدلي", driver: "سائق", manager: "مدير",

@@ -173,7 +173,9 @@ function DoctorModal({ row, lk, onClose, onDone, error, toast }: any) {
             <input className="inp" type="number" min={0} value={f.base_salary}
               onChange={(e) => set("base_salary", e.target.value)} /></Field>
           <p className="sm:col-span-3 text-xs text-brand-800">
-            النسبة تُحسب على كل خدمة يقدّمها الطبيب وتتجمّع تلقائيًا في كشف آخر الشهر.
+            دي النسبة الافتراضية، وتُطبَّق على الخدمات المضبوطة على «ورّث نسبة الطبيب».
+            الخدمة اللي لها نسبة خاصة بتتفوّق عليها، والاتفاق الخاص على خدمة معيّنة بيتفوّق على الاتنين.
+            النسبة تُحسب على كل بند وتتجمّع تلقائيًا في كشف آخر الشهر.
           </p>
         </div>
 

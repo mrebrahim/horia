@@ -14,8 +14,11 @@ export default function Services() {
   const [cat, setCat] = useState("");
   const [loading, setLoading] = useState(true);
   const [edit, setEdit] = useState<any | null>(null);
+  const [defaultPct, setDefaultPct] = useState(50);
 
   const load = async () => {
+    supabase.from("settings").select("default_doctor_percent").maybeSingle()
+      .then(({ data }) => data && setDefaultPct(Number(data.default_doctor_percent)));
     const { data } = await supabase.from("services").select("*, departments(name)").order("category").order("name");
     setRows(data ?? []); setLoading(false);
   };
@@ -48,7 +51,10 @@ export default function Services() {
           {list.map((r) => {
             const docShare = r.doctor_share_type === "percent"
               ? Number(r.price) * Number(r.doctor_share_percent) / 100
-              : r.doctor_share_type === "fixed" ? Number(r.doctor_share_fixed) : 0;
+              : r.doctor_share_type === "fixed" ? Number(r.doctor_share_fixed)
+              : r.doctor_share_type === "inherit"
+                ? Number(r.price) * defaultPct / 100
+                : 0;
             const margin = Number(r.price) - docShare - Number(r.cost);
             return (
               <tr key={r.id} className={r.is_active ? "" : "opacity-50"}>
@@ -60,7 +66,9 @@ export default function Services() {
                 <td className="td tabular-nums">
                   {r.doctor_share_type === "percent" ? pct(r.doctor_share_percent)
                     : r.doctor_share_type === "fixed" ? EGP(r.doctor_share_fixed)
-                    : <span className="text-slate-400">نسبة الطبيب الافتراضية</span>}
+                    : r.doctor_share_type === "none"
+                      ? <span className="text-slate-400">بدون نسبة</span>
+                      : <span className="text-slate-400">نسبة الطبيب الافتراضية</span>}
                 </td>
                 <td className={`td tabular-nums font-semibold ${margin >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{EGP(margin)}</td>
                 <td className="td space-x-2">
@@ -84,7 +92,7 @@ export default function Services() {
 function ServiceModal({ row, lk, onClose, onDone, error, toast }: any) {
   const [f, setF] = useState<any>({
     name: "", category: "consultation", department_id: "", price: "0", cost: "0",
-    doctor_share_type: "none", doctor_share_percent: "0", doctor_share_fixed: "0", code: "", ...row,
+    doctor_share_type: "inherit", doctor_share_percent: "0", doctor_share_fixed: "0", code: "", ...row,
   });
   const set = (k: string, v: any) => setF((x: any) => ({ ...x, [k]: v }));
 
@@ -121,9 +129,10 @@ function ServiceModal({ row, lk, onClose, onDone, error, toast }: any) {
           <Field label="نسبة الطبيب على الخدمة">
             <Select value={f.doctor_share_type} onChange={(v) => set("doctor_share_type", v)} placeholder=""
               options={[
-                { value: "none", label: "استخدم نسبة الطبيب الافتراضية" },
+                { value: "inherit", label: "ورّث نسبة الطبيب الافتراضية" },
                 { value: "percent", label: "نسبة مئوية خاصة بالخدمة" },
                 { value: "fixed", label: "مبلغ ثابت للطبيب" },
+                { value: "none", label: "بدون نسبة لأي طبيب (إيراد مستشفى)" },
               ]} /></Field>
           {f.doctor_share_type === "percent" && (
             <Field label="النسبة %"><input className="inp" type="number" min={0} max={100}
